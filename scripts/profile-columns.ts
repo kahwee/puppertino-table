@@ -28,7 +28,8 @@ await build({
       },
     },
   ],
-  build: { outDir: directory, rollupOptions: { input: 'tests/column-profile.html' } },
+  input: 'tests/column-profile.html',
+  build: { outDir: directory },
   logLevel: 'error',
 });
 const root = path.resolve(directory);

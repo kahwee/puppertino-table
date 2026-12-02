@@ -223,19 +223,22 @@ export const CancellationAndCaching = {
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
     await step('Cancel an unfinished request', async () => {
-      await userEvent.click(canvas.getByRole('button', { name: 'Expand Projects' }));
-      await userEvent.click(canvas.getByRole('button', { name: 'Collapse Projects' }));
+      await userEvent.click(await canvas.findByRole('button', { name: 'Expand Projects' }));
+      await userEvent.click(await canvas.findByRole('button', { name: 'Collapse Projects' }));
+      await canvas.findByRole('button', { name: 'Expand Projects' });
       await expect(canvas.queryByRole('button', { name: 'Expand Source' })).toBeNull();
     });
     await step('Retry and cache the completed result', async () => {
-      await userEvent.click(canvas.getByRole('button', { name: 'Expand Projects' }));
+      await userEvent.click(await canvas.findByRole('button', { name: 'Expand Projects' }));
       await canvas.findByRole('button', { name: 'Expand Source' });
       await expect(canvas.getByLabelText('Child requests')).toHaveTextContent('2 requests');
     });
     await step('Reopen without another request', async () => {
-      await userEvent.click(canvas.getByRole('button', { name: 'Collapse Projects' }));
-      await userEvent.click(canvas.getByRole('button', { name: 'Expand Projects' }));
-      await expect(canvas.getByRole('button', { name: 'Expand Source' })).toBeInTheDocument();
+      await userEvent.click(await canvas.findByRole('button', { name: 'Collapse Projects' }));
+      await userEvent.click(await canvas.findByRole('button', { name: 'Expand Projects' }));
+      await expect(
+        await canvas.findByRole('button', { name: 'Expand Source' }),
+      ).toBeInTheDocument();
       await expect(canvas.getByLabelText('Child requests')).toHaveTextContent('2 requests');
     });
   },

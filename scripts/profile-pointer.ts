@@ -10,7 +10,8 @@ const bursts = process.env.PUPPERTINO_POINTER_BURSTS === '1';
 const directory = bursts ? 'test-results/pointer-bursts' : 'test-results/pointer-profile';
 await build({
   configFile: false,
-  build: { outDir: directory, rollupOptions: { input: 'tests/pointer-profile.html' } },
+  input: 'tests/pointer-profile.html',
+  build: { outDir: directory },
   logLevel: 'error',
 });
 const root = path.resolve(directory);
