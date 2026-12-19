@@ -105,8 +105,10 @@ async function packedAt(filename) {
   const bytes = await readFile(tarball);
   assert.equal(createHash('sha1').update(bytes).digest('hex'), packed.shasum);
   assert.equal(`sha512-${createHash('sha512').update(bytes).digest('base64')}`, packed.integrity);
-  const files = execFileSync('tar', ['-tzf', tarball], { encoding: 'utf8' }).trim().split('\n');
-  const entries = execFileSync('tar', ['-tvzf', tarball], { encoding: 'utf8' }).trim().split('\n');
+  const files = execFileSync('tar', ['-tzf', tarball], { encoding: 'utf8' }).trim().split(/\r?\n/);
+  const entries = execFileSync('tar', ['-tvzf', tarball], { encoding: 'utf8' })
+    .trim()
+    .split(/\r?\n/);
   assert.ok(
     entries.every((entry) => entry.startsWith('-')),
     'Archive must contain only regular files',
