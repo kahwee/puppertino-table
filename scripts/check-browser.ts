@@ -281,9 +281,9 @@ async function checkStories() {
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(`${stories.base}/?path=/story/puppertino-table--default`);
   await page.frameLocator('#storybook-preview-iframe').getByRole('table').waitFor();
-  await page.getByRole('link', { name: 'Playground', exact: true }).waitFor();
+  await page.getByRole('row', { name: 'Playground', exact: true }).waitFor();
   for (const name of ['State ownership', 'Paged workspace', 'Large inventory']) {
-    assert.equal(await page.getByRole('link', { name, exact: true }).count(), 1);
+    assert.equal(await page.getByRole('row', { name, exact: true }).count(), 1);
   }
   for (const name of [
     'Date Columns',
@@ -297,7 +297,7 @@ async function checkStories() {
     'Keyboard Resize',
     'Controlled Sizing',
   ]) {
-    assert.equal(await page.getByRole('link', { name, exact: true }).count(), 0);
+    assert.equal(await page.getByRole('row', { name, exact: true }).count(), 0);
   }
   await page.screenshot({ path: `${evidence}/storybook-pages.png` });
   for (const story of [
